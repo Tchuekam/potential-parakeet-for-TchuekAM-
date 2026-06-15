@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TchuekamUI Benchmark Report - 2026-06-05T07:25:41.670Z</title>
+<style>
+  :root { --bg: #0d1117; --fg: #c9d1d9; --border: #30363d; --accent: #58a6ff; --green: #3fb950; --red: #f85149; --card: #161b22; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'SF Mono', 'Cascadia Code', monospace; background: var(--bg); color: var(--fg); padding: 24px; max-width: 1200px; margin: 0 auto; }
+  h1 { color: var(--accent); margin-bottom: 8px; font-size: 20px; }
+  .meta { color: #8b949e; margin-bottom: 24px; font-size: 13px; }
+  .sub { color: #8b949e; margin: 0 0 12px; font-size: 12px; }
+  h2 { color: var(--fg); margin: 20px 0 12px; font-size: 16px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 13px; }
+  th { text-align: left; padding: 8px 12px; background: var(--card); border: 1px solid var(--border); color: var(--accent); font-weight: 600; }
+  td { padding: 6px 12px; border: 1px solid var(--border); }
+  tr:hover { background: var(--card); }
+  .count { color: var(--green); font-weight: bold; }
+  .count-red { color: var(--red); font-weight: bold; }
+  tr.over-threshold { background: rgba(248, 81, 73, 0.08); }
+  tr.over-threshold td, td.over-threshold { color: var(--red); }
+  .badge-red { display: inline-block; padding: 1px 6px; margin-left: 6px; font-size: 11px; background: var(--red); color: #fff; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>TchuekamUI Performance Benchmark Report</h1>
+<div class="meta">
+  Git: unknown | 2026-06-05T07:25:41.670Z | <span class="count">4 benchmarks</span>
+</div>
+
+    <h2>IPC Serialization Overhead</h2>
+    <table>
+    <thead><tr><th>Benchmark</th><th>Mean</th><th>Ops/s</th><th>Min</th><th>Max</th><th>p75</th><th>p99</th><th>Samples</th><th>RME</th></tr></thead>
+    <tbody>
+    <tr><td>JSON.stringify (50 messages)</td><td>29.60us</td><td>33.75K</td><td>13.00us</td><td>3.82ms</td><td>32.00us</td><td>107.50us</td><td>16 898</td><td>±4.17%</td></tr>
+<tr><td>JSON.parse (50 messages)</td><td>86.30us</td><td>11.59K</td><td>42.60us</td><td>2.53ms</td><td>91.70us</td><td>447.70us</td><td>5 803</td><td>±4.32%</td></tr>
+<tr><td>JSON.stringify (50 messages)</td><td>36.00us</td><td>27.74K</td><td>13.20us</td><td>13.98ms</td><td>33.50us</td><td>130.40us</td><td>13 882</td><td>±6.82%</td></tr>
+<tr><td>JSON.parse (50 messages)</td><td>229.50us</td><td>4.36K</td><td>46.70us</td><td>16.80ms</td><td>114.40us</td><td>2.51ms</td><td>2 179</td><td>±17.09%</td></tr>
+    </tbody>
+    </table>
+
+
+</body>
+</html>

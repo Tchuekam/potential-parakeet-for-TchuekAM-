@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-06-05T07:25:41.670Z",
+  "gitRef": "unknown",
+  "results": [
+    {
+      "name": "JSON.stringify (50 messages)",
+      "suite": "IPC Serialization Overhead",
+      "hz": 33749.48,
+      "min": 0.013,
+      "max": 3.8151,
+      "mean": 0.0296,
+      "p75": 0.032,
+      "p99": 0.1075,
+      "samples": 16898,
+      "rme": "±4.17%"
+    },
+    {
+      "name": "JSON.parse (50 messages)",
+      "suite": "IPC Serialization Overhead",
+      "hz": 11586.87,
+      "min": 0.0426,
+      "max": 2.528,
+      "mean": 0.0863,
+      "p75": 0.0917,
+      "p99": 0.4477,
+      "samples": 5803,
+      "rme": "±4.32%"
+    },
+    {
+      "name": "JSON.stringify (50 messages)",
+      "suite": "IPC Serialization Overhead",
+      "hz": 27742.52,
+      "min": 0.0132,
+      "max": 13.9847,
+      "mean": 0.036,
+      "p75": 0.0335,
+      "p99": 0.1304,
+      "samples": 13882,
+      "rme": "±6.82%"
+    },
+    {
+      "name": "JSON.parse (50 messages)",
+      "suite": "IPC Serialization Overhead",
+      "hz": 4357.76,
+      "min": 0.0467,
+      "max": 16.7974,
+      "mean": 0.2295,
+      "p75": 0.1144,
+      "p99": 2.5061,
+      "samples": 2179,
+      "rme": "±17.09%"
+    }
+  ]
+}

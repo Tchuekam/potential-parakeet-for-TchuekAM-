@@ -1,0 +1,136 @@
+name: Release (Windows)
+
+# Triggers:
+#   - Push a version tag (v1.2.3) → builds, creates a GitHub Release, users get auto-update
+#   - Manual dispatch → same thing, pick any tag
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to build (e.g. v2.1.4)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write  # needed to create releases and upload assets
+
+env:
+  BUN_INSTALL_REGISTRY: 'https://registry.npmjs.org/'
+  ELECTRON_CACHE: ${{ github.workspace }}/.electron-cache
+  TCHUEKAMUI_HUB_SKIP: '1'
+
+jobs:
+  build-windows:
+    name: Build Windows Installer
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Cache Electron binaries
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.ELECTRON_CACHE }}
+          key: electron-${{ runner.os }}-${{ hashFiles('package.json') }}
+
+      - name: Install dependencies
+        # Do NOT use --frozen-lockfile: the lockfile may be stale after
+        # removing the glob/minimatch overrides. Bun regenerates it safely.
+        run: bun install
+
+      - name: Build Windows x64 installer
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build-with-builder.js x64 --win --x64 --skip-vite
+
+      - name: Locate build artifacts
+        id: find-artifacts
+        shell: bash
+        run: |
+          OUT_DIR="packages/desktop/out"
+          echo "Listing $OUT_DIR:"
+          ls -la "$OUT_DIR" || true
+          # Collect installer and update metadata files
+          mapfile -t FILES < <(find "$OUT_DIR" -maxdepth 1 \( -name "*.exe" -o -name "*.yml" -o -name "*.zip" \))
+          echo "Found: ${FILES[*]}"
+          echo "artifact_dir=$OUT_DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Upload artifacts (for release step)
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build-x64
+          path: |
+            packages/desktop/out/*.exe
+            packages/desktop/out/*.yml
+            packages/desktop/out/*.zip
+          retention-days: 7
+
+  release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    needs: build-windows
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-build-x64
+          path: release-assets
+
+      - name: List release assets
+        run: ls -la release-assets/
+
+      - name: Determine tag name
+        id: tag
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "name=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+          else
+            # manual dispatch: use package.json version
+            VERSION=$(node -p "require('./package.json').version")
+            echo "name=v${VERSION}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: TchuekaM ${{ steps.tag.outputs.name }}
+          body: |
+            ## What's new
+
+            See commit history for changes included in this release.
+
+            ## Installation
+
+            Download **TchuekamLR-*-win-x64.exe** below and run it to install or update.
+
+            Existing users: the app will notify you automatically when a new version is available.
+          files: |
+            release-assets/*.exe
+            release-assets/*.yml
+            release-assets/*.zip
+          draft: false
+          prerelease: ${{ contains(steps.tag.outputs.name, 'beta') || contains(steps.tag.outputs.name, 'alpha') || contains(steps.tag.outputs.name, 'rc') || contains(steps.tag.outputs.name, 'dev') }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

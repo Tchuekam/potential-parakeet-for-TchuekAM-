@@ -1,0 +1,9 @@
+{
+  "displayName": "星辰辦公擴充",
+  "description": "Star Office 風格的全 Agent 活動視覺化面板。",
+  "settingsTabs": {
+    "star-office": { "name": "星辰辦公" },
+    "tchuekamui-home": { "name": "TchuekamUI 首頁" },
+    "tchuekamui-issues": { "name": "TchuekamUI 問題" }
+  }
+}

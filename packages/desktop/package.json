@@ -1,0 +1,10 @@
+{
+  "name": "@tchuekamlr/desktop",
+  "version": "2.1.4",
+  "private": true,
+  "description": "TchuekamLR desktop Electron application",
+  "main": "../../out/main/index.js",
+  "dependencies": {
+    "@tchuekamlr/web-host": "*"
+  }
+}

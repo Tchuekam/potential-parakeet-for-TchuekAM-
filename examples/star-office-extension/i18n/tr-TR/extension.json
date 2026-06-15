@@ -1,0 +1,9 @@
+{
+  "displayName": "Star Office Eklentisi",
+  "description": "Tüm ajanların aktivitelerini görselleştiren Star Office tarzı sekme.",
+  "settingsTabs": {
+    "star-office": { "name": "Star Office" },
+    "tchuekamui-home": { "name": "TchuekamUI Ana Sayfa" },
+    "tchuekamui-issues": { "name": "TchuekamUI Sorunlar" }
+  }
+}

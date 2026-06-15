@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Select Single Message",
+    "suite": "Database (SQLite)",
+    "ops": 104648.0476860159,
+    "meanMs": 0.009555840000000591,
+    "minMs": 0.003399999999942338,
+    "maxMs": 5.8174000000000206
+  },
+  {
+    "name": "Select Conversation Messages (100 msgs)",
+    "suite": "Database (SQLite)",
+    "ops": 1317.6510024754612,
+    "meanMs": 0.7589263000000056,
+    "minMs": 0.18739999999979773,
+    "maxMs": 158.70820000000003
+  },
+  {
+    "name": "Insert Single Message",
+    "suite": "Database (SQLite)",
+    "ops": 32115.801873770724,
+    "meanMs": 0.031137319999993814,
+    "minMs": 0.012999999999919964,
+    "maxMs": 6.71140000000014
+  }
+]
